@@ -6,6 +6,7 @@ import Data.List (isSuffixOf, nub, sort)
 import Prover.G4ip (g4ipProver)
 import Prover.Interface (Prover (..))
 import Prover.Rzk (rzkProver)
+import Prover.Z3 (z3Prover)
 import qualified Report.Csv as Csv
 import Runner (BenchRow (..), RunStatus (..), runCase)
 import System.Directory (createDirectoryIfMissing, doesDirectoryExist, doesFileExist, listDirectory)
@@ -19,7 +20,7 @@ data Arguments = Arguments
   { corpusPath :: FilePath,
     outputDirectory :: FilePath,
     timeoutMs :: Int,
-    selectedProvers :: [Prover]
+    proverChoices :: [ProverChoice]
   }
 
 data ParsedArguments = ParsedArguments
@@ -30,7 +31,7 @@ data ParsedArguments = ParsedArguments
   }
   deriving (Show)
 
-data ProverChoice = UseG4ip | UseRzk
+data ProverChoice = UseG4ip | UseRzk | UseZ3
   deriving (Eq, Show)
 
 data Counters = Counters
@@ -77,6 +78,9 @@ processArgs args = do
     ("-rzk" : rest) -> do
       modify (\ctx -> ctx {parsedProverChoices = UseRzk : parsedProverChoices ctx})
       processArgs rest
+    ("-z3" : rest) -> do
+      modify (\ctx -> ctx {parsedProverChoices = UseZ3 : parsedProverChoices ctx})
+      processArgs rest
     ["--help"] -> lift (Left usage)
     [] -> pure ()
     (arg : _) -> lift (Left $ "Unknown argument " ++ (show arg) ++ "\n\n" ++ usage)
@@ -96,7 +100,7 @@ requireArguments parsed = do
       { corpusPath = corpus,
         outputDirectory = output,
         timeoutMs = parsedTimeoutMs parsed,
-        selectedProvers = map proverForChoice (selectedChoices parsed)
+        proverChoices = selectedChoices parsed
       }
 
 selectedChoices :: ParsedArguments -> [ProverChoice]
@@ -105,11 +109,12 @@ selectedChoices parsed =
     [] -> [UseG4ip]
     choices -> choices
 
-proverForChoice :: ProverChoice -> Prover
-proverForChoice choice =
+proverForChoice :: Int -> ProverChoice -> IO Prover
+proverForChoice limit choice =
   case choice of
-    UseG4ip -> g4ipProver
-    UseRzk -> rzkProver
+    UseG4ip -> pure g4ipProver
+    UseRzk -> pure rzkProver
+    UseZ3 -> z3Prover limit
 
 usage :: String
 usage =
@@ -120,12 +125,13 @@ usage =
       "",
       "Usage:",
       "  stack run prover-bench -- --corpus test/corpus --output results --timeout-ms 100",
-      "  stack run prover-bench -- -g4ip -rzk --corpus test/corpus --output results",
+      "  stack run prover-bench -- -g4ip -rzk -z3 --corpus test/corpus/topes --output results",
       "",
       "Options:",
       "  -g4ip               Run the G4ip prover.",
       "  -rzk                Run the Rzk tope solver.",
-      "                      If neither prover flag is set, G4ip is used.",
+      "  -z3                 Run Z3 on positive tope sequents.",
+      "                      If no prover flag is set, G4ip is used.",
       "  --corpus PATH       Required. Corpus root to scan recursively for .yaml files.",
       "  --output DIR        Required. Directory where report.csv will be written.",
       "                      The directory is created automatically.",
@@ -152,8 +158,8 @@ forEachYamlFile path handleFile = do
         then forEachYamlFile entryPath handleFile
         else when (isFile && isSuffixOf ".yaml" entryPath) (handleFile entryPath)
 
-processYamlFile :: Arguments -> Handle -> FilePath -> IO (Counters, [String])
-processYamlFile arguments handle path = do
+processYamlFile :: Int -> [Prover] -> Handle -> FilePath -> IO (Counters, [String])
+processYamlFile limit provers handle path = do
   result <- readSequentCase path
   case result of
     Left err ->
@@ -161,13 +167,13 @@ processYamlFile arguments handle path = do
     Right Nothing ->
       pure (emptyCounters {skippedCount = 1}, [])
     Right (Just sequentCase) -> do
-      counters <- mapM (runProver sequentCase) (selectedProvers arguments)
+      counters <- mapM (runProver sequentCase) provers
       pure (foldr addCounters emptyCounters counters, [])
   where
     runProver sequentCase prover = do
       putStr ("running " ++ caseId sequentCase ++ " with " ++ showProver prover ++ " ... ")
       hFlush stdout
-      row <- runCase prover (timeoutMs arguments) sequentCase
+      row <- runCase prover limit sequentCase
       Csv.writeRow handle row
       putStrLn (show (rowStatus row) ++ " (" ++ show (rowTimeMs row) ++ " ms)")
       pure (rowCounters row)
@@ -215,6 +221,8 @@ runWithArguments arguments = do
   exists <- doesDirectoryExist (corpusPath arguments)
   unless exists $ do
     die ("corpus path " ++ (corpusPath arguments) ++ " doesn't exsist")
+  let limit = timeoutMs arguments
+  provers <- traverse (proverForChoice limit) (proverChoices arguments)
   errorsRef <- newIORef []
   countersRef <- newIORef emptyCounters
   let reportPath = outputDirectory arguments </> "report.csv"
@@ -222,7 +230,7 @@ runWithArguments arguments = do
   withFile reportPath WriteMode $ \handle -> do
     Csv.writeHeader handle
     forEachYamlFile (corpusPath arguments) $ \path -> do
-      (counters, errors) <- processYamlFile arguments handle path
+      (counters, errors) <- processYamlFile limit provers handle path
       modifyIORef countersRef (addCounters counters)
       unless (null errors) $
         modifyIORef errorsRef (++ errors)

@@ -8,7 +8,7 @@ import Corpus (SequentCase)
 
 data Prover = Prover
   { proverName :: String,
-    proveSequent :: SequentCase -> ProverResult
+    proveSequent :: SequentCase -> IO ProverResult
   }
 
 data ProverResult

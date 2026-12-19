@@ -41,7 +41,7 @@ runCases prover timeoutMs =
 runCase :: Prover -> Int -> SequentCase -> IO BenchRow
 runCase prover timeoutMs sequent = do
   start <- getMonotonicTimeNSec
-  timedResult <- timeout (millisecondsToMicroseconds timeoutMs) (evaluate (proveSequent prover sequent))
+  timedResult <- timeout (millisecondsToMicroseconds timeoutMs) (proveSequent prover sequent >>= evaluate)
   end <- getMonotonicTimeNSec
   let actual =
         case timedResult of

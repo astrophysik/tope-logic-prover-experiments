@@ -23,6 +23,17 @@ packages:
   original:
     hackage: rzk-0.11.2
 - completed:
+    commit: b77a17e5eeb7db82656bcbcd66c6e952207e69ca
+    git: https://github.com/IagoAbal/haskell-z3.git
+    name: z3
+    pantry-tree:
+      sha256: 991b51749ed89306e80e1bc62c97539991b1a4b2bfc8aae9d6f98480200f48d5
+      size: 2289
+    version: 411.0.1
+  original:
+    commit: b77a17e5eeb7db82656bcbcd66c6e952207e69ca
+    git: https://github.com/IagoAbal/haskell-z3.git
+- completed:
     hackage: free-foil-0.3.2@sha256:cec5ff659a0214561bc7d5dc056137d1451d84e7133c658868e7f0ee1d762ee4,5491
     pantry-tree:
       sha256: b1ee9f798f887f203d6ca2255f7813366d8c8b1cd05c11794baac0aad8767f1e

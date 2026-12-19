@@ -44,6 +44,8 @@ extra-deps:
 - git: https://github.com/astrophysik/g4ip-prover.git
   commit: c2f203961f91ed717e547160cd5ffdaa5fb59d44
 - rzk-0.11.2
+- git: https://github.com/IagoAbal/haskell-z3.git
+  commit: b77a17e5eeb7db82656bcbcd66c6e952207e69ca
 - free-foil-0.3.2
 - kind-generics-th-0.2.3.3
 

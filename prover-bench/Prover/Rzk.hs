@@ -40,7 +40,7 @@ rzkProver :: Prover
 rzkProver =
   Prover
     { proverName = "rzk",
-      proveSequent = proveWithRzk
+      proveSequent = pure . proveWithRzk
     }
 
 proveWithRzk :: SequentCase -> ProverResult
