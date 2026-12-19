@@ -5,15 +5,15 @@
 
 packages:
 - completed:
-    commit: 426d06196b474e960c2608dbee727499c0777c08
+    commit: c2f203961f91ed717e547160cd5ffdaa5fb59d44
     git: https://github.com/astrophysik/g4ip-prover.git
     name: g4ip-prover
     pantry-tree:
-      sha256: 8845bdc8953be5b8c3ecd6c7093ba471c63fe9a0367db4cc6a00100d74df88b9
-      size: 1400
+      sha256: 598cee0841a01e35d0ebf7e11ec4f4099d2b0724a723f27e3c4191197825f79b
+      size: 1546
     version: 2.0.0.0
   original:
-    commit: 426d06196b474e960c2608dbee727499c0777c08
+    commit: c2f203961f91ed717e547160cd5ffdaa5fb59d44
     git: https://github.com/astrophysik/g4ip-prover.git
 - completed:
     hackage: rzk-0.11.2@sha256:5dadc2a0e3b1809b547e3dc8887d87d8b302c3eb4b3a619bc7300fdbef85d0e8,29024
