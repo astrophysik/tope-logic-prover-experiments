@@ -42,7 +42,7 @@ packages:
 #
 extra-deps:
 - git: https://github.com/astrophysik/g4ip-prover.git
-  commit: 426d06196b474e960c2608dbee727499c0777c08
+  commit: c2f203961f91ed717e547160cd5ffdaa5fb59d44
 - rzk-0.11.2
 - free-foil-0.3.2
 - kind-generics-th-0.2.3.3
