@@ -15,7 +15,7 @@ g4ipProver :: Prover
 g4ipProver =
   Prover
     { proverName = "g4ip",
-      proveSequent = proveWithG4ip
+      proveSequent = pure . proveWithG4ip
     }
 
 proveWithG4ip :: SequentCase -> ProverResult

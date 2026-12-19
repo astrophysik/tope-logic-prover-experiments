@@ -75,6 +75,7 @@ executable prover-bench
       Prover.G4ip
       Prover.Interface
       Prover.Rzk
+      Prover.Z3
       Report.Csv
       Runner
       Paths_ipl_sat
@@ -86,6 +87,7 @@ executable prover-bench
   build-depends:
       aeson
     , base >=4.7 && <5
+    , containers
     , directory
     , filepath
     , free-foil
@@ -94,8 +96,10 @@ executable prover-bench
     , mtl
     , rzk
     , text
+    , transformers
     , vector
     , yaml
+    , z3 >=411
   default-language: Haskell2010
 
 test-suite ipl-sat-test

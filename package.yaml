@@ -63,6 +63,9 @@ executables:
     - ipl-sat
     - free-foil
     - g4ip-prover
+    - z3 >= 411
+    - containers
+    - transformers
     - rzk
     - yaml
     - mtl
