@@ -1,0 +1,22 @@
+id: topes.extended-0242
+kind: sequent
+source: topes
+tags: [tope-prop, harvested, eq, conjunction, disjunction, consistency, contradiction]
+provenance:
+  kind: harvested
+  file: sHoTT/sort.txt
+  line: 2018
+input:
+  context:
+    - "t : 2"
+  hypotheses:
+    - "t ≡ 0₂ ∧ t ≡ 1₂"
+    - "⊤ ∧ (t ≡ 0₂ ∨ t ≡ 1₂)"
+    - "⊤"
+    - "⊤"
+    - "⊤"
+    - "⊤"
+  goal: "⊥"
+expected:
+  entailment: derivable
+  premises_consistency: inconsistent

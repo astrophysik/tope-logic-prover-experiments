@@ -1,0 +1,21 @@
+id: topes.extended-0134
+kind: sequent
+source: topes
+tags: [tope-prop, harvested, eq, leq, conjunction, disjunction]
+provenance:
+  kind: harvested
+  file: sHoTT/sort.txt
+  line: 211
+input:
+  context:
+    - "((t1, t2), t3) : 2 × 2 × 2"
+  hypotheses:
+    - "t3 ≤ t2 ∧ t2 ≤ t1"
+    - "⊤"
+    - "⊤"
+    - "⊤"
+    - "⊤"
+  goal: "(t3 ≤ t2 ∧ t2 ≤ t1) ∧ (t3 ≡ 0₂ ∨ t2 ≡ t3 ∨ t1 ≡ 1₂)"
+expected:
+  entailment: underivable
+  premises_consistency: consistent

@@ -1,0 +1,21 @@
+id: topes.extended-0190
+kind: sequent
+source: topes
+tags: [tope-prop, harvested, eq, leq, conjunction, disjunction, projection]
+provenance:
+  kind: harvested
+  file: sHoTT/sort.txt
+  line: 1728
+input:
+  context:
+    - "t : 2 × 2 × 2"
+  hypotheses:
+    - "π₂ t ≤ π₂ (π₁ t) ∧ π₂ (π₁ t) ≤ π₁ (π₁ t)"
+    - "⊤"
+    - "⊤"
+    - "⊤"
+    - "⊤"
+  goal: "(π₂ t ≤ π₂ (π₁ t) ∧ π₂ (π₁ t) ≤ π₁ (π₁ t)) ∧ (π₂ t ≡ 0₂ ∨ π₂ (π₁ t) ≡ π₂ t ∨ π₁ (π₁ t) ≡ 1₂)"
+expected:
+  entailment: underivable
+  premises_consistency: consistent
