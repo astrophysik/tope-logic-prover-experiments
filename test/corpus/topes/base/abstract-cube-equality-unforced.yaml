@@ -1,0 +1,17 @@
+id: topes.abstract-cube-equality-unforced
+kind: sequent
+source: topes
+tags: [tope-prop, abstract-cube, eq]
+provenance:
+  kind: handwritten
+  note: "Two arbitrary points of an abstract cube need not coincide."
+input:
+  context:
+    - "I : CUBE"
+    - "t : I"
+    - "s : I"
+  hypotheses: []
+  goal: "t ≡ s"
+expected:
+  entailment: underivable
+  premises_consistency: consistent

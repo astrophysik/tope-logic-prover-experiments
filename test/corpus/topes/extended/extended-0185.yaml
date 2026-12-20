@@ -1,0 +1,22 @@
+id: topes.extended-0185
+kind: sequent
+source: topes
+tags: [tope-prop, harvested, eq, leq, conjunction, antisymmetry]
+provenance:
+  kind: harvested
+  file: sHoTT/sort.txt
+  line: 723
+input:
+  context:
+    - "(t, s) : 2 × 2"
+  hypotheses:
+    - "t ≤ s ∧ s ≤ t"
+    - "(⊤ ∧ ⊤) ∧ t ≡ 0₂"
+    - "⊤"
+    - "⊤"
+    - "⊤"
+    - "⊤"
+  goal: "(t, t) ≡ (t, s)"
+expected:
+  entailment: derivable
+  premises_consistency: consistent

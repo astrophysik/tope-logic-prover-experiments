@@ -1,0 +1,21 @@
+id: topes.extended-0205
+kind: sequent
+source: topes
+tags: [tope-prop, harvested, eq, conjunction, disjunction, projection]
+provenance:
+  kind: harvested
+  file: sHoTT/sort.txt
+  line: 1855
+input:
+  context:
+    - "t : 2 × 2"
+  hypotheses:
+    - "(⊤ ∧ (π₁ t ≡ 0₂ ∨ π₁ t ≡ 1₂)) ∧ ⊤ ∨ ⊤ ∧ ⊤ ∧ (π₂ t ≡ 0₂ ∨ π₂ t ≡ 1₂)"
+    - "⊤"
+    - "⊤"
+    - "⊤"
+    - "⊤"
+  goal: "(⊤ ∧ ⊤) ∧ ((⊤ ∧ (π₁ t ≡ 0₂ ∨ π₁ t ≡ 1₂)) ∧ ⊤ ∨ ⊤ ∧ ⊤ ∧ (π₂ t ≡ 0₂ ∨ π₂ t ≡ 1₂))"
+expected:
+  entailment: derivable
+  premises_consistency: consistent
